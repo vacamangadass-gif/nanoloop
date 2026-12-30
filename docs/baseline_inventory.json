@@ -1,0 +1,229 @@
+{
+  "inventory_source": "remote-tester #17",
+  "remote_repo": {
+    "path": "<REPO_ROOT>",
+    "branch": "master",
+    "git_head": "973f4949f7858acc17623936ba57e5505abffa1c"
+  },
+  "cache_dir": "~/.cache/nanochat",
+  "climbmix_shards": {
+    "dir": "~/.cache/nanochat/base_data_climbmix",
+    "count": 171,
+    "train_shards": {
+      "start": "shard_00000.parquet",
+      "end": "shard_00169.parquet",
+      "count": 170
+    },
+    "val_shard": {
+      "filename": "shard_06542.parquet",
+      "bytes": 91699537,
+      "rows": 84992,
+      "row_groups": 83,
+      "arrow_schema": [
+        [
+          "text",
+          "string"
+        ]
+      ]
+    },
+    "shard_00000_stats": {
+      "rows": 86016,
+      "row_groups": 84,
+      "arrow_schema": [
+        [
+          "text",
+          "string"
+        ]
+      ]
+    },
+    "total_file_bytes": 15683467643,
+    "du_bytes": 15683479931
+  },
+  "tokenizer": {
+    "dir": "~/.cache/nanochat/tokenizer",
+    "tokenizer_pkl_bytes": 412126,
+    "encoding_class": "tiktoken.core.Encoding",
+    "vocab_size": 32768,
+    "bos_token_id": 32759,
+    "special_tokens": {
+      "<|bos|>": 32759,
+      "<|user_start|>": 32760,
+      "<|user_end|>": 32761,
+      "<|assistant_start|>": 32762,
+      "<|assistant_end|>": 32763,
+      "<|python_start|>": 32764,
+      "<|python_end|>": 32765,
+      "<|output_start|>": 32766,
+      "<|output_end|>": 32767
+    },
+    "token_bytes": {
+      "filename": "token_bytes.pt",
+      "bytes": 132649,
+      "shape": [
+        32768
+      ],
+      "dtype": "torch.int32",
+      "min": 0,
+      "max": 32,
+      "zero_entries": 9
+    }
+  },
+  "checkpoints": {
+    "base_d24": {
+      "dir": "~/.cache/nanochat/base_checkpoints/d24",
+      "files": {
+        "model_005200.pt": 4227936073,
+        "optim_005200_rank0.pt": 5739601781,
+        "meta_005200.json": 1390,
+        "model_005400.pt": 4227936073,
+        "optim_005400_rank0.pt": 5739601781,
+        "meta_005400.json": 1391,
+        "model_005568.pt": 4227936073,
+        "optim_005568_rank0.pt": 5739601781,
+        "meta_005568.json": 1392
+      },
+      "meta_005568": {
+        "step": 5568,
+        "val_bpb": 0.7180921125649621,
+        "model_config": {
+          "sequence_len": 2048,
+          "vocab_size": 32768,
+          "n_layer": 24,
+          "n_head": 12,
+          "n_kv_head": 12,
+          "n_embd": 1536,
+          "window_pattern": "SSSL"
+        },
+        "user_config": {
+          "run": "speedrun_4090",
+          "device_type": "",
+          "fp8": false,
+          "fp8_recipe": "tensorwise",
+          "depth": 24,
+          "aspect_ratio": 64,
+          "head_dim": 128,
+          "max_seq_len": 2048,
+          "window_pattern": "SSSL",
+          "num_iterations": -1,
+          "target_flops": -1.0,
+          "target_param_data_ratio": 8.0,
+          "device_batch_size": 8,
+          "total_batch_size": -1,
+          "embedding_lr": 0.3,
+          "unembedding_lr": 0.008,
+          "weight_decay": 0.28,
+          "matrix_lr": 0.02,
+          "scalar_lr": 0.5,
+          "warmup_steps": 40,
+          "warmdown_ratio": 0.65,
+          "final_lr_frac": 0.05,
+          "resume_from_step": 4000,
+          "eval_every": 250,
+          "eval_tokens": 41943040,
+          "core_metric_every": 2000,
+          "core_metric_max_per_task": 500,
+          "sample_every": 2000,
+          "save_every": 200,
+          "keep_checkpoints": 3,
+          "model_tag": "d24"
+        },
+        "device_batch_size": 8,
+        "max_seq_len": 2048,
+        "total_batch_size": 1048576,
+        "dataloader_state_dict": {
+          "pq_idx": 130,
+          "rg_idx": 69,
+          "epoch": 1
+        },
+        "loop_state": {
+          "min_val_bpb": 0.7180921125649621,
+          "smooth_train_loss": 2.3920207864039584,
+          "total_training_time": 227794.71477150917
+        }
+      },
+      "base_eval": {
+        "csv_path": "~/.cache/nanochat/base_eval/base_model_005568.csv",
+        "csv_bytes": 1440,
+        "core_metric": 0.249122
+      }
+    },
+    "chatsft_d24": {
+      "dir": "~/.cache/nanochat/chatsft_checkpoints/d24",
+      "files": {
+        "model_000467.pt": 4227936073,
+        "optim_000467_rank0.pt": 5739601781,
+        "meta_000467.json": 855
+      },
+      "meta_000467": {
+        "step": 467,
+        "val_bpb": 0.2732127420503027,
+        "model_config": {
+          "sequence_len": 2048,
+          "vocab_size": 32768,
+          "n_layer": 24,
+          "n_head": 12,
+          "n_kv_head": 12,
+          "n_embd": 1536,
+          "window_pattern": "SSSL"
+        },
+        "user_config": {
+          "run": "speedrun_4090",
+          "device_type": "",
+          "model_tag": "d24",
+          "model_step": null,
+          "load_optimizer": 1,
+          "num_iterations": -1,
+          "max_seq_len": null,
+          "device_batch_size": null,
+          "total_batch_size": null,
+          "embedding_lr": null,
+          "unembedding_lr": null,
+          "matrix_lr": null,
+          "init_lr_frac": 0.8,
+          "warmup_ratio": 0.0,
+          "warmdown_ratio": 0.5,
+          "final_lr_frac": 0.0,
+          "eval_every": 200,
+          "eval_tokens": 20971520,
+          "chatcore_every": 200,
+          "chatcore_max_cat": -1,
+          "chatcore_max_sample": 24,
+          "mmlu_epochs": 3,
+          "gsm8k_epochs": 4
+        }
+      }
+    }
+  },
+  "eval_bundle_zip": {
+    "bytes": 26060410,
+    "sha256": "90a7c19e28ee7a52b4f6e1f87658deb9fde7f63deba2379045bdb1fe9ea5d200"
+  },
+  "python_env": {
+    "python_executable": "<REPO_ROOT>/.venv/bin/python",
+    "python_version": "3.10.12",
+    "packages": {
+      "torch": "2.9.1+cu128",
+      "rustbpe": "0.1.0",
+      "tiktoken": "0.11.0",
+      "pyarrow": "21.0.0",
+      "numpy": "1.26.4",
+      "triton": "3.5.1",
+      "wandb": "0.21.3",
+      "kernels": "0.11.7",
+      "huggingface-hub": "0.34.4"
+    },
+    "pytest_installed": false,
+    "flex_attention": {
+      "imports_cleanly": true,
+      "exports": [
+        "flex_attention",
+        "create_block_mask",
+        "create_mask",
+        "BlockMask",
+        "and_masks",
+        "or_masks"
+      ],
+      "cpu_note": "create_block_mask defaults to device='cuda'; pass device=x.device explicitly on CPU"
+    }
+  }
+}
